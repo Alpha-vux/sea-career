@@ -1,20 +1,27 @@
 
 const express = require("express");
+const path = require("path");
 require("dotenv").config();
 
 const app = express();
-const PORT = 3000;
 
 app.use(express.json());
-app.use(express.static("."));
 
-// Kiểm tra máy chủ
+app.use("/css", express.static(path.join(__dirname, "css")));
+app.use("/js", express.static(path.join(__dirname, "js")));
+
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+});
+
 app.get("/api/status", (req, res) => {
     res.json({
-        message: "CareerBot Backend đang hoạt động!"
+        message: "Sea đang hoạt động!"
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`CareerBot đang chạy tại http://localhost:${PORT}`);
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Sea đang chạy tại cổng ${PORT}`);
 });
